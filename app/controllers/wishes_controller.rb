@@ -5,7 +5,7 @@ class WishesController < ApplicationController
   def index
     @spots = current_user.wished_spots
                        .includes(:area)
-                       .order("wishes.created_at DESC")
+                       .order(wishes: { created_at: :desc })
   end
 
   def create
