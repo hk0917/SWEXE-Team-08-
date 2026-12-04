@@ -15,9 +15,11 @@
 <p class="wish-count">♡ <%= @wishes_count %>人が「行きたい」と思っています</p>
 
 <% if @wished %>
-  <%= button_to "♥ 行きたいリストに追加済み", spot_wish_path(@spot), method: :delete, class: "btn wish-btn wished", title: "もう一度押すと、リストから削除します" %>
+  <%= button_to "♥ 行きたいリストに追加済み", spot_wish_path(@spot), method: :delete, class: "btn wish-btn wished",
+        title: "もう一度押すと、リストから削除します", aria: { pressed: "true" } %>
 <% else %>
-  <%= button_to "♡ ここに行きたい", spot_wish_path(@spot), method: :post, class: "btn wish-btn" %>
+  <%= button_to "♡ ここに行きたい", spot_wish_path(@spot), method: :post, class: "btn wish-btn",
+        aria: { pressed: "false" } %>
 <% end %>
 
 <h2>見どころ</h2>
