@@ -11,3 +11,5 @@
 .nearby-spots { display: flex; gap: 16px; flex-wrap: wrap; }
 .nearby-spot { width: 140px; }
 .nearby-spot .spot-img { width: 100%; }
+.wish-btn { cursor: pointer; background: #fff; }
+.wish-btn.wished { background: #ffe9ef; border-color: #e0517a; }

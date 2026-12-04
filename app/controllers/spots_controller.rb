@@ -23,6 +23,7 @@ class SpotsController < ApplicationController
     # 存在しないIDは RecordNotFound になり、本番では 404 になる
     @spot         = Spot.includes(:area).find(params[:id])
     @wishes_count = @spot.wishes.count
+    @wished       = logged_in? && current_user.wishes.exists?(spot_id: @spot.id)
     @nearby_spots = Spot.where(area_id: @spot.area_id)
                         .where.not(id: @spot.id)
                         .order(:id)
