@@ -1,6 +1,12 @@
 class WishesController < ApplicationController
   before_action :require_login
-  before_action :set_spot
+  before_action :set_spot, except: :index
+
+  def index
+    @spots = current_user.wished_spots
+                       .includes(:area)
+                       .order("wishes.created_at DESC")
+  end
 
   def create
     wish = add_wish
@@ -21,9 +27,9 @@ class WishesController < ApplicationController
     wish = current_user.wishes.find_by(spot: @spot)
     # 実際に削除できたときだけ通知を出す
     if wish&.destroy
-      redirect_to spot_path(@spot), notice: "行きたいリストから削除しました", status: :see_other
+      redirect_back fallback_location: spot_path(@spot), notice: "行きたいリストから削除しました", status: :see_other
     else
-      redirect_to spot_path(@spot), status: :see_other
+      redirect_back fallback_location: spot_path(@spot), status: :see_other
     end
   end
 

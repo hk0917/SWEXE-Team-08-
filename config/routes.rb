@@ -4,6 +4,7 @@ Rails.application.routes.draw do
     resources :spots, only: [:index, :show] do
         resource :wish, only: [:create, :destroy]
     end
+    resources :wishes, only: [:index]
     
     root "home#top"
     
