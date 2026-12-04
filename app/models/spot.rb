@@ -20,4 +20,13 @@ class Spot < ApplicationRecord
   }
   scope :popular, -> { order(Arel.sql("COUNT(wishes.id) DESC, spots.id ASC")) }
   scope :newest,  -> { order(created_at: :desc, id: :desc) }
+  # 指定した日時以降の「行きたい」だけを数える（since が nil なら累計）。
+  # 期間の条件を where ではなく JOIN の条件に入れているので、件数が0件の観光地も消えない。
+  # popular と組み合わせて使う。
+  def self.with_wishes_total_since(since)
+    wishes_join = "LEFT JOIN wishes ON wishes.spot_id = spots.id"
+    wishes_join = sanitize_sql_array(["#{wishes_join} AND wishes.created_at >= ?", since]) if since
+
+    joins(wishes_join).group("spots.id").select("spots.*, COUNT(wishes.id) AS wishes_total")
+  end
 end
