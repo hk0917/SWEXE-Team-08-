@@ -20,4 +20,13 @@ class Spot < ApplicationRecord
   }
   scope :popular, -> { order(Arel.sql("COUNT(wishes.id) DESC, spots.id ASC")) }
   scope :newest,  -> { order(created_at: :desc, id: :desc) }
+
+  # 指定した日時以降の「行きたい」件数付き・人気順で取得する（since が nil なら累計）。
+  # 10件以内であれば0件の観光地も残る（同数順位は spots.id 昇順）。
+  def self.ranking_since(since)
+    joins(Wish.left_join_spots_sql(since))
+      .group("spots.id")
+      .select("spots.*, COUNT(wishes.id) AS wishes_total")
+      .popular
+  end
 end

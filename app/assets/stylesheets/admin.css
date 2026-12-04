@@ -1,0 +1,6 @@
+.period-tabs { margin: 12px 0; }
+.period-tabs .active { background: #eef2ff; border-color: #4a63d8; font-weight: bold; }
+.period-note { color: #555; }
+.admin-table { border-collapse: collapse; width: 100%; margin-bottom: 24px; }
+.admin-table th, .admin-table td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; }
+.admin-table .wishes-total { text-align: right; font-weight: bold; }

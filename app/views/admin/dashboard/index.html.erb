@@ -1,2 +1,58 @@
-<h1>管理者ページ</h1>
-<p>集計画面は Issue 8 で実装します。</p>
+<h1>集計（管理者用）</h1>
+
+<nav class="period-tabs" aria-label="集計期間">
+  <% @periods.each do |key, label| %>
+    <%= link_to label, admin_root_path(period: key),
+          class: ["btn", ("active" if key == @period)],
+          aria: { current: (key == @period ? "page" : nil) } %>
+  <% end %>
+</nav>
+
+<p class="period-note">
+  <% if @since %>
+    <%= @since.strftime("%Y/%m/%d") %> 以降の「行きたい」を数えています。
+  <% else %>
+    これまでに追加されたすべての「行きたい」を数えています。
+  <% end %>
+</p>
+
+<h2>「ここに行きたい」ランキング（上位10件）</h2>
+<% if @ranking.empty? %>
+  <p>観光地がまだ登録されていません。</p>
+<% else %>
+  <table class="admin-table">
+    <thead>
+      <tr><th>順位</th><th>観光地</th><th>エリア</th><th>件数</th></tr>
+    </thead>
+    <tbody>
+      <% @ranking.each.with_index(1) do |spot, rank| %>
+        <tr class="ranking-row">
+          <td><%= rank %></td>
+          <td class="spot-name"><%= link_to spot.name, spot_path(spot) %></td>
+          <td><%= spot.area.name %></td>
+          <td class="wishes-total"><%= spot.wishes_total %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>
+
+<h2>エリア別の合計</h2>
+<% if @area_totals.empty? %>
+  <p>エリアがまだ登録されていません。</p>
+<% else %>
+  <table class="admin-table">
+    <thead>
+      <tr><th>エリア</th><th>観光地数</th><th>「行きたい」件数</th></tr>
+    </thead>
+    <tbody>
+      <% @area_totals.each do |area| %>
+        <tr class="area-row">
+          <td class="area-name"><%= area.name %></td>
+          <td><%= area.spots_total %></td>
+          <td class="wishes-total"><%= area.wishes_total %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>
