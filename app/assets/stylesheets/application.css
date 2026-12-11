@@ -1,21 +1,76 @@
-/*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
- */
+/* =====デザイン案B 瀬戸内ブルー===== */
+:root {
+  --bg: #f3f9fc;
+  --surface: #ffffff;
+  --text: #1d2b36;
+  --muted: #4d6270;
+  --primary: #0b6fa4;
+  --primary-dark: #08587f;
+  --accent: #ffd24a;
+  --line: #cfe3ee;
+  --radius: 16px;
+  --radius-pill: 999px;
+  --shadow: 0 2px 8px rgba(11, 111, 164, 0.15);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --font: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+}
 
- body { font-family: sans-serif; margin: 0; color: #222; }
-.site-header { display: flex; justify-content: space-between; padding: 12px 20px; border-bottom: 1px solid #ccc; }
-.logo { font-weight: bold; text-decoration: none; color: inherit; }
-.container { max-width: 900px; margin: 0 auto; padding: 20px; }
-.hero { background: #eef2ff; padding: 32px 20px; border-radius: 8px; text-align: center; }
-.btn { display: inline-block; padding: 8px 14px; margin: 4px; border: 1px solid #888; border-radius: 6px; text-decoration: none; color: inherit; }
-.cards { display: flex; flex-wrap: wrap; gap: 16px; }
-.card { width: 200px; border: 1px solid #ccc; border-radius: 8px; padding: 8px; }
-.card img { width: 100%; height: 110px; object-fit: cover; }
-.no-image { height: 110px; background: #ddd; display: flex; align-items: center; justify-content: center; color: #666; }
+/* ===== 基本 ===== */
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.6; }
+a { color: var(--primary); }
+a:hover { color: var(--primary-dark); }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.container { max-width: 900px; margin: 0 auto; padding: var(--space-4); }
+
+/* ===== ヘッダー ===== */
+.site-header { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: space-between; align-items: center; padding: var(--space-3) var(--space-4); background: var(--primary); }
+.site-header a, .site-header span { color: #ffffff; }
+.site-header a:hover { color: #ffffff; text-decoration: underline; }
+.logo { font-weight: 700; font-size: 1.1rem; text-decoration: none; }
+.site-header .btn { border-color: #ffffff; background: transparent; color: #ffffff; padding: 6px 12px; }
+.site-header .btn:hover { background: #ffffff; color: var(--primary); }
+
+/* ===== ボタン ===== */
+.btn { display: inline-block; padding: 12px 16px; margin: var(--space-1); border: 2px solid var(--primary); border-radius: var(--radius-pill); background: var(--surface); color: var(--primary); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--primary); color: #ffffff; }
+.btn-primary { background: var(--primary); color: #ffffff; }
+.btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+
+/* ===== トップ画面・カード ===== */
+.hero { padding: var(--space-5) var(--space-4); background: var(--accent); color: var(--text); border-radius: var(--radius); text-align: center; }
+.cards { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.card { width: 200px; padding: var(--space-2); background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
+.card img { width: 100%; height: 110px; object-fit: cover; border-radius: 10px; }
+.no-image, .spot-no-image { display: flex; align-items: center; justify-content: center; background: #d8ebf5; color: var(--muted); border-radius: 10px; }
+.no-image { height: 110px; }
+
+/* ===== 観光地一覧・詳細 ===== */
+.spot-item { display: flex; gap: var(--space-3); margin: var(--space-3) 0; padding: var(--space-2); background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
+.spot-img { width: 100px; height: 80px; flex: none; object-fit: cover; border-radius: 10px; }
+.spot-notice { margin: var(--space-3) 0; padding: var(--space-2) var(--space-3); background: #fff7d6; border: 2px solid var(--accent); border-radius: var(--radius); }
+.wish-btn.wished { background: #ffe9ef; border-color: #c43d68; color: #8f1f45; }
+
+/* ===== メッセージ・フォーム・表 ===== */
+.flash { margin: var(--space-3) 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius); }
+.flash.notice { background: #e8f6ea; border: 1px solid #7ac47f; }
+.flash.alert { background: #fdeaea; border: 1px solid #e08a8a; }
+label { font-weight: 700; margin-right: var(--space-1); }
+input, select, textarea { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); }
+.admin-table { width: 100%; border-collapse: collapse; background: var(--surface); }
+.admin-table th, .admin-table td { padding: var(--space-2); border-bottom: 1px solid var(--line); text-align: left; }
+
+/* ===== ログイン・新規登録フォーム ===== */
+.auth-form { max-width: 360px; }
+.auth-form label { display: block; margin: 0 0 var(--space-1); }
+.auth-form input:not([type="submit"]) { display: block; width: 100%; box-sizing: border-box; margin-bottom: var(--space-4); }
+.auth-form .btn, .auth-form input[type="submit"] { margin: var(--space-2) 0 0; }
+
+/* ===== スマホ幅 ===== */
+@media (max-width: 480px) {
+  .card { width: calc(50% - 8px); }
+  input, select { max-width: 100%; }
+}
