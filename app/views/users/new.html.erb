@@ -8,7 +8,7 @@
   </ul>
 <% end %>
 
-<%= form_with model: @user do |f| %>
+<%= form_with model: @user, class: "auth-form" do |f| %>
   <div class="field">
     <%= f.label :name, "名前" %>
     <%= f.text_field :name %>
