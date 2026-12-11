@@ -1,0 +1,48 @@
+<%= form_with model: [:admin, spot] do |f| %>
+  <% if spot.errors.any? %>
+    <ul class="errors">
+      <% spot.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :name, "名前" %>
+    <%= f.text_field :name %>
+  </div>
+  <div class="field">
+    <%= f.label :area_id, "エリア" %>
+    <%= f.collection_select :area_id, Area.order(:id), :id, :name, include_blank: "選択してください" %>
+  </div>
+  <div class="field">
+    <%= f.label :category, "カテゴリ" %>
+    <%= f.select :category, %w[自然 歴史 グルメ 体験], include_blank: "選択してください" %>
+  </div>
+  <div class="field">
+    <%= f.label :description, "説明" %>
+    <%= f.text_area :description, rows: 5 %>
+  </div>
+  <div class="field">
+    <%= f.label :address, "住所" %>
+    <%= f.text_field :address %>
+  </div>
+  <div class="field">
+    <%= f.label :access, "アクセス" %>
+    <%= f.text_field :access %>
+  </div>
+  <div class="field">
+    <%= f.label :image_url, "画像URL" %>
+    <%= f.text_field :image_url, placeholder: "https://..." %>
+  </div>
+  <div class="field">
+    <%= f.label :official_url, "公式サイトのURL" %>
+    <%= f.text_field :official_url, placeholder: "https://..." %>
+  </div>
+  <div class="field">
+    <%= f.label :notice, "お知らせ（休業情報など。消すと非表示）" %>
+    <%= f.text_area :notice, rows: 2 %>
+  </div>
+
+  <%= f.submit "保存する", class: "btn" %>
+<% end %>

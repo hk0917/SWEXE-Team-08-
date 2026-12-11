@@ -1,0 +1,24 @@
+<h1>観光地の管理</h1>
+<p><%= link_to "新規追加", new_admin_spot_path, class: "btn" %></p>
+
+<table>
+  <thead>
+    <tr><th>ID</th><th>名前</th><th>エリア</th><th>カテゴリ</th><th>お知らせ</th><th>操作</th></tr>
+  </thead>
+  <tbody>
+    <% @spots.each do |spot| %>
+      <tr>
+        <td><%= spot.id %></td>
+        <td><%= spot.name %></td>
+        <td><%= spot.area.name %></td>
+        <td><%= spot.category %></td>
+        <td><%= spot.notice.presence || "なし" %></td>
+        <td>
+          <%= link_to "編集", edit_admin_spot_path(spot), class: "btn" %>
+          <%= button_to "削除", admin_spot_path(spot), method: :delete, class: "btn",
+                data: { turbo_confirm: "「#{spot.name}」を削除します。行きたいの登録も消えます。よろしいですか？" } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
