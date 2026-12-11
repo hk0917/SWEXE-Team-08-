@@ -1,13 +1,29 @@
-/* =====デザイン案B 瀬戸内ブルー===== */
+/* ===== デザイン変数（案B 瀬戸内ブルー） ===== */
 :root {
+  /* 色 */
   --bg: #f3f9fc;
   --surface: #ffffff;
   --text: #1d2b36;
+  --text-inverse: #ffffff;
   --muted: #4d6270;
   --primary: #0b6fa4;
   --primary-dark: #08587f;
   --accent: #ffd24a;
   --line: #cfe3ee;
+  --placeholder-bg: #d8ebf5;
+
+  /* 状態色（お知らせ・お気に入り・フラッシュ） */
+  --notice-spot-bg: #fff7d6;
+  --wish-bg: #ffe9ef;
+  --wish-border: #c43d68;
+  --wish-text: #8f1f45;
+  --flash-notice-bg: #e8f6ea;
+  --flash-notice-border: #7ac47f;
+  --flash-alert-bg: #fdeaea;
+  --flash-alert-border: #e08a8a;
+
+  /* 角丸・影・余白 */
+  --radius-sm: 10px;
   --radius: 16px;
   --radius-pill: 999px;
   --shadow: 0 2px 8px rgba(11, 111, 164, 0.15);
@@ -16,61 +32,66 @@
   --space-3: 12px;
   --space-4: 16px;
   --space-5: 24px;
-  --font: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+
+  /* フォント（Windows / Mac / Android 対応の日本語フォールバック付き） */
+  --font: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
 }
 
 /* ===== 基本 ===== */
+*, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.6; }
 a { color: var(--primary); }
 a:hover { color: var(--primary-dark); }
 :focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.site-header :focus-visible { outline-color: var(--accent); }
 .container { max-width: 900px; margin: 0 auto; padding: var(--space-4); }
 
 /* ===== ヘッダー ===== */
 .site-header { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: space-between; align-items: center; padding: var(--space-3) var(--space-4); background: var(--primary); }
-.site-header a, .site-header span { color: #ffffff; }
-.site-header a:hover { color: #ffffff; text-decoration: underline; }
+.site-header a, .site-header span { color: var(--text-inverse); }
+.site-header a:hover { color: var(--text-inverse); text-decoration: underline; }
 .logo { font-weight: 700; font-size: 1.1rem; text-decoration: none; }
-.site-header .btn { border-color: #ffffff; background: transparent; color: #ffffff; padding: 6px 12px; }
-.site-header .btn:hover { background: #ffffff; color: var(--primary); }
+.site-header .btn { border-color: var(--text-inverse); background: transparent; color: var(--text-inverse); padding: 6px 12px; }
+.site-header .btn:hover { background: var(--surface); color: var(--primary); }
 
 /* ===== ボタン ===== */
 .btn { display: inline-block; padding: 12px 16px; margin: var(--space-1); border: 2px solid var(--primary); border-radius: var(--radius-pill); background: var(--surface); color: var(--primary); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
-.btn:hover { background: var(--primary); color: #ffffff; }
-.btn-primary { background: var(--primary); color: #ffffff; }
+.btn:hover { background: var(--primary); color: var(--text-inverse); }
+.btn-primary { background: var(--primary); color: var(--text-inverse); }
 .btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
 
 /* ===== トップ画面・カード ===== */
 .hero { padding: var(--space-5) var(--space-4); background: var(--accent); color: var(--text); border-radius: var(--radius); text-align: center; }
 .cards { display: flex; flex-wrap: wrap; gap: var(--space-4); }
 .card { width: 200px; padding: var(--space-2); background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
-.card img { width: 100%; height: 110px; object-fit: cover; border-radius: 10px; }
-.no-image, .spot-no-image { display: flex; align-items: center; justify-content: center; background: #d8ebf5; color: var(--muted); border-radius: 10px; }
-.no-image { height: 110px; }
+.card img { width: 100%; height: 110px; object-fit: cover; border-radius: var(--radius-sm); }
+.no-image, .spot-no-image { display: flex; align-items: center; justify-content: center; height: 110px; background: var(--placeholder-bg); color: var(--muted); border-radius: var(--radius-sm); }
 
 /* ===== 観光地一覧・詳細 ===== */
 .spot-item { display: flex; gap: var(--space-3); margin: var(--space-3) 0; padding: var(--space-2); background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
-.spot-img { width: 100px; height: 80px; flex: none; object-fit: cover; border-radius: 10px; }
-.spot-notice { margin: var(--space-3) 0; padding: var(--space-2) var(--space-3); background: #fff7d6; border: 2px solid var(--accent); border-radius: var(--radius); }
-.wish-btn.wished { background: #ffe9ef; border-color: #c43d68; color: #8f1f45; }
+.spot-img { width: 100px; height: 80px; flex: none; object-fit: cover; border-radius: var(--radius-sm); }
+.spot-notice { margin: var(--space-3) 0; padding: var(--space-2) var(--space-3); background: var(--notice-spot-bg); border: 2px solid var(--accent); border-radius: var(--radius); }
+.wish-btn.wished { background: var(--wish-bg); border-color: var(--wish-border); color: var(--wish-text); }
 
 /* ===== メッセージ・フォーム・表 ===== */
 .flash { margin: var(--space-3) 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius); }
-.flash.notice { background: #e8f6ea; border: 1px solid #7ac47f; }
-.flash.alert { background: #fdeaea; border: 1px solid #e08a8a; }
+.flash.notice { background: var(--flash-notice-bg); border: 1px solid var(--flash-notice-border); }
+.flash.alert { background: var(--flash-alert-bg); border: 1px solid var(--flash-alert-border); }
 label { font-weight: 700; margin-right: var(--space-1); }
-input, select, textarea { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); }
+input, select, textarea { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); }
 .admin-table { width: 100%; border-collapse: collapse; background: var(--surface); }
 .admin-table th, .admin-table td { padding: var(--space-2); border-bottom: 1px solid var(--line); text-align: left; }
 
 /* ===== ログイン・新規登録フォーム ===== */
 .auth-form { max-width: 360px; }
 .auth-form label { display: block; margin: 0 0 var(--space-1); }
-.auth-form input:not([type="submit"]) { display: block; width: 100%; box-sizing: border-box; margin-bottom: var(--space-4); }
+.auth-form input[type="text"],
+.auth-form input[type="email"],
+.auth-form input[type="password"] { display: block; width: 100%; margin-bottom: var(--space-4); }
 .auth-form .btn, .auth-form input[type="submit"] { margin: var(--space-2) 0 0; }
 
 /* ===== スマホ幅 ===== */
 @media (max-width: 480px) {
-  .card { width: calc(50% - 8px); }
-  input, select { max-width: 100%; }
+  .card { width: calc(50% - var(--space-4) / 2); }
+  input, select, textarea { max-width: 100%; }
 }
