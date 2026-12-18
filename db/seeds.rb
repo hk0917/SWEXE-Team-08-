@@ -29,7 +29,7 @@ spots.each do |attrs|
 end
 
 # ユーザー（開発用。パスワードは本番で使わない）
-User.find_or_create_by!(email: "admin@example.com") do |u|
+User.find_or_create_by!(email: "admin1@example.com") do |u|
   u.name = "管理者"
   u.password = "password"
   u.role = :admin
