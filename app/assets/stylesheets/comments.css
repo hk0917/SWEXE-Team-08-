@@ -1,0 +1,8 @@
+.comments { margin-top: var(--space-5, 24px); }
+.comment-form label { display: block; margin: 0 0 4px; }
+.comment-form textarea { display: block; width: 100%; max-width: 560px; box-sizing: border-box; margin-bottom: 8px; }
+.comment-list { list-style: none; margin: 16px 0 0; padding: 0; }
+.comment { margin-bottom: 12px; padding: 8px 12px; background: var(--surface, #ffffff); border: 1px solid var(--line, #dddddd); border-radius: var(--radius, 8px); }
+.comment-meta { margin: 0 0 4px; color: var(--muted, #555555); font-size: 0.9rem; }
+.comment p { margin: 0 0 4px; }
+.comment form { display: inline; }

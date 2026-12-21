@@ -3,6 +3,7 @@ class Spot < ApplicationRecord
 
   belongs_to :area
   has_many :wishes, dependent: :destroy
+  has_many :comments, dependent: :destroy
   has_many :wished_users, through: :wishes, source: :user
 
   validates :name, presence: true

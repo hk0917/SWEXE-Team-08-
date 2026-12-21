@@ -1,6 +1,6 @@
 class SpotsController < ApplicationController
   SORT_OPTIONS = { "popular" => "人気順", "newest" => "新着順" }.freeze
-
+  COMMENTS_LIMIT = 20
   def index
     @areas        = Area.order(:id)
     @categories   = Spot::CATEGORIES
@@ -24,6 +24,8 @@ class SpotsController < ApplicationController
     @spot         = Spot.includes(:area).find(params[:id])
     @wishes_count = @spot.wishes.count
     @wished       = logged_in? && current_user.wishes.exists?(spot_id: @spot.id)
+    @comments       = @spot.comments.includes(:user).newest_first.limit(COMMENTS_LIMIT)
+    @comments_count = @spot.comments.count
     @nearby_spots = Spot.where(area_id: @spot.area_id)
                         .where.not(id: @spot.id)
                         .order(:id)

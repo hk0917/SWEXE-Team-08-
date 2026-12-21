@@ -1,0 +1,37 @@
+<section id="comments" class="comments">
+  <h2>コメント（<%= comments_count %>件）</h2>
+
+  <% if logged_in? %>
+    <%= form_with model: [spot, Comment.new], class: "comment-form" do |f| %>
+      <%= f.label :body, "コメントを書く（#{Comment::MAX_LENGTH}文字以内）" %>
+      <%= f.text_area :body, rows: 3, maxlength: Comment::MAX_LENGTH, required: true %>
+      <%= f.submit "投稿する", class: "btn btn-primary" %>
+    <% end %>
+  <% else %>
+    <p><%= link_to "ログイン", login_path %>すると、コメントを書けます。</p>
+  <% end %>
+
+  <% if comments.empty? %>
+    <p>まだコメントはありません。</p>
+  <% else %>
+    <ul class="comment-list">
+      <% comments.each do |comment| %>
+        <li class="comment">
+          <p class="comment-meta">
+            <strong><%= comment.user.name %></strong>
+            <time datetime="<%= comment.created_at.iso8601 %>"><%= comment.created_at.in_time_zone("Tokyo").strftime("%Y/%m/%d %H:%M") %></time>
+          </p>
+          <%# 本文は、HTMLを文字として表示する（h でエスケープしてから、改行だけ変換する） %>
+          <%= simple_format(h(comment.body), {}, sanitize: false) %>
+          <% if comment.deletable_by?(current_user) %>
+            <%= button_to "削除", spot_comment_path(spot, comment), method: :delete, class: "btn",
+                  form: { data: { turbo_confirm: "このコメントを削除しますか？" } } %>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+    <% if comments_count > comments.size %>
+      <p>最新の<%= comments.size %>件を表示しています。</p>
+    <% end %>
+  <% end %>
+</section>
