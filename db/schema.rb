@@ -10,11 +10,22 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_27_021724) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_18_054552) do
   create_table "areas", force: :cascade do |t|
     t.string "name", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "comments", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "spot_id", null: false
+    t.text "body", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["spot_id", "created_at"], name: "index_comments_on_spot_id_and_created_at"
+    t.index ["spot_id"], name: "index_comments_on_spot_id"
+    t.index ["user_id"], name: "index_comments_on_user_id"
   end
 
   create_table "spots", force: :cascade do |t|
@@ -52,6 +63,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_27_021724) do
     t.index ["user_id"], name: "index_wishes_on_user_id"
   end
 
+  add_foreign_key "comments", "spots"
+  add_foreign_key "comments", "users"
   add_foreign_key "spots", "areas"
   add_foreign_key "wishes", "spots"
   add_foreign_key "wishes", "users"

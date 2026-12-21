@@ -4,6 +4,7 @@ class User < ApplicationRecord
   normalizes :email, with: ->(email) { email.strip.downcase }
   
   has_many :wishes, dependent: :destroy
+  has_many :comments, dependent: :destroy
   has_many :wished_spots, through: :wishes, source: :spot
   
   enum :role, { visitor: 0, admin: 1 }
